@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>一張沒有寫完的作業｜教育平權互動原型</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app">
+      <section id="startScreen" class="start-screen">
+        <div class="start-art" aria-hidden="true">
+          <img src="./assets/hero-empty-chair.png" alt="" />
+          <div class="poster-caption">
+            <span>Episode 01</span>
+            <strong>她沒有消失。</strong>
+            <small>她被時間、照顧、交通和期待同時拉住。</small>
+          </div>
+        </div>
+        <div class="start-copy">
+          <p class="eyebrow">互動式懸疑調查原型</p>
+          <h1>18:20 之前</h1>
+          <p class="lead">
+            畢業展前一小時，小岑沒有出現，只留下書包和一張手繪地圖。
+            你要在最後一班車前，透過訊息、路線謎題、手機密碼、訪談與證據分類，找出她真正卡住的地方。
+          </p>
+          <div class="core-strip">
+            <span>具體困境</span>
+            <span>系統根因</span>
+            <span>青年行動</span>
+          </div>
+          <div class="start-actions">
+            <button id="startButton" class="primary-button" type="button">開始任務</button>
+            <button id="aboutButton" class="ghost-button" type="button">創作說明</button>
+          </div>
+          <p class="note">Prototype 使用複合式虛構案例；若正式改編 TFT 真實故事，建議另行取得授權與事實校對。</p>
+        </div>
+      </section>
+
+      <section id="gameScreen" class="game-screen hidden" aria-live="polite">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Interactive Drama</p>
+            <h2 id="sceneTitle">教室裡的位置</h2>
+          </div>
+          <div class="topbar-controls">
+            <div class="mode-toggle" role="group" aria-label="敘事模式">
+              <button id="modeFeeling" class="mode-button active" type="button">感性視角</button>
+              <button id="modeThinking" class="mode-button" type="button">理性拆解</button>
+            </div>
+            <button id="resetButton" class="icon-button" type="button" aria-label="重新開始" title="重新開始">↺</button>
+          </div>
+        </header>
+
+        <main class="game-layout">
+          <aside class="sidebar" aria-label="分幕進度">
+            <div class="mission-card">
+              <span class="label">目前任務</span>
+              <p id="missionText">追查小岑為什麼沒有出現在畢業展。</p>
+            </div>
+            <div class="progress-block">
+              <div class="progress-row">
+                <span>章節</span>
+                <strong><span id="clueCount">0</span>/<span id="clueTotal">9</span></strong>
+              </div>
+              <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+            </div>
+            <nav id="sceneNav" class="scene-nav" aria-label="場景"></nav>
+            <div class="toolkit">
+              <span class="label">取得物件</span>
+              <div id="itemList" class="item-list"></div>
+            </div>
+            <div class="inventory">
+              <span class="label">已看見的系統因素</span>
+              <ul id="clueList"></ul>
+            </div>
+          </aside>
+
+          <section class="stage-area">
+            <div id="stage" class="stage" aria-label="可探索場景"></div>
+            <div class="scene-caption">
+              <p id="sceneNarration"></p>
+            </div>
+          </section>
+
+          <aside class="insight-panel" aria-label="案件紀錄與分析">
+            <div class="portrait-card">
+              <div class="portrait" aria-hidden="true">
+                <svg viewBox="0 0 160 160">
+                  <circle cx="80" cy="82" r="54" fill="#f2b18b" stroke="#26352f" stroke-width="5" />
+                  <path d="M44 74 C51 39 111 35 121 74" fill="none" stroke="#26352f" stroke-width="6" stroke-linecap="round" />
+                  <path d="M59 91 C67 102 94 103 103 91" fill="none" stroke="#26352f" stroke-width="5" stroke-linecap="round" />
+                  <path d="M57 76 H59 M101 76 H103" stroke="#26352f" stroke-width="7" stroke-linecap="round" />
+                  <path d="M47 128 C62 114 99 114 115 128" fill="none" stroke="#4b7f74" stroke-width="8" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div>
+                <span class="label">主線</span>
+                <h3>小岑去哪了？</h3>
+                <p>她想參加畢業展，但最後一班車、弟弟、阿嬤回診、分數作業和大家的期待，同時擠在同一天。</p>
+              </div>
+            </div>
+
+            <div id="storyBox" class="story-box"></div>
+            <div id="itemHint" class="item-hint hidden"></div>
+
+            <div id="choiceBox" class="choice-box hidden">
+              <span class="label">你會怎麼做</span>
+              <h3 id="choiceQuestion"></h3>
+              <div id="choiceOptions" class="choice-options"></div>
+            </div>
+
+            <button id="mapButton" class="primary-button wide hidden" type="button">整理問題地圖</button>
+          </aside>
+        </main>
+      </section>
+
+      <section id="mapScreen" class="map-screen hidden">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">根因拼圖</p>
+            <h2>這不是一個原因造成的</h2>
+          </div>
+          <button id="backToGameButton" class="ghost-button" type="button">回到場景</button>
+        </header>
+        <div class="map-layout">
+          <section class="system-map" aria-label="問題地圖">
+            <div class="center-node">
+              <span>未完成的作業</span>
+            </div>
+            <div id="factorNodes" class="factor-nodes"></div>
+          </section>
+          <aside class="map-copy">
+            <h3>你整理出的線索</h3>
+            <p>
+              教育不平等常常不是「孩子不努力」，而是交通、照顧責任、學習落差、心理安全、健康照顧、社區可近用性與制度設計一起作用。
+            </p>
+            <p>
+              下一步，選擇你會如何回應。答案沒有標準解，重點是找到你願意持續做的小行動。
+            </p>
+            <button id="finishButton" class="primary-button wide" type="button">完成任務，看我的行動角色</button>
+          </aside>
+        </div>
+      </section>
+
+      <section id="resultScreen" class="result-screen hidden">
+        <div class="result-shell">
+          <div class="result-visual" aria-hidden="true">
+            <svg viewBox="0 0 480 360">
+              <rect x="24" y="28" width="432" height="304" rx="8" fill="#fffdf6" stroke="#26352f" stroke-width="5" />
+              <path d="M78 86 H330 M78 126 H390 M78 166 H294" stroke="#4b7f74" stroke-width="10" stroke-linecap="round" />
+              <circle cx="350" cy="246" r="55" fill="#f7d56b" stroke="#26352f" stroke-width="5" />
+              <path d="M321 250 C334 270 365 270 380 250" fill="none" stroke="#26352f" stroke-width="5" stroke-linecap="round" />
+              <path d="M106 242 C159 206 205 291 266 229" fill="none" stroke="#ef8c67" stroke-width="8" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div>
+            <p class="eyebrow">任務完成</p>
+            <h2 id="resultTitle">你的行動角色</h2>
+            <p id="resultSummary" class="lead"></p>
+            <div id="actionList" class="action-list"></div>
+            <div class="result-actions">
+              <button id="playAgainButton" class="primary-button" type="button">再玩一次</button>
+              <button id="reviewMapButton" class="ghost-button" type="button">回看問題地圖</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <dialog id="aboutDialog" class="about-dialog">
+        <button id="closeAboutButton" class="icon-button close-button" type="button" aria-label="關閉">×</button>
+        <h2>創作說明</h2>
+        <p>
+          這是一個教育平權互動遊戲原型，目標是讓青年透過故事、選擇與空間探索，
+          理解孩子面臨的困難往往來自多重因素交織，而不是單一個人問題。
+        </p>
+        <p>
+          目前文本為複合式虛構案例，未直接使用特定真實個案。正式版本若要取材 TFT 或其他組織故事，
+          建議進行授權、匿名化、脈絡校對與傷害風險檢查。
+        </p>
+      </dialog>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
